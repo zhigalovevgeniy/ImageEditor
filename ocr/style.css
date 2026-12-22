@@ -1,0 +1,9 @@
+#surface{position:relative;flex:none;margin:auto}
+#surface canvas{display:block;margin:0}
+#words{position:absolute;inset:0;overflow:hidden;cursor:text;user-select:text;touch-action:auto;color:transparent}
+#words span{position:absolute;white-space:pre;transform-origin:left top;line-height:1;font-family:Arial,sans-serif}
+#words span:hover{background:#745bff18}
+#words span::selection,#words::selection{background:#745bff66;color:transparent}
+#textActions{margin-left:4px}
+#ocrStatus{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);padding:10px 18px;background:#252338eb;color:white;border-radius:16px;font-size:14px;pointer-events:none;z-index:6}
+@media(max-width:800px){#textActions{position:fixed;bottom:62px;left:50%;transform:translateX(-50%)}}
