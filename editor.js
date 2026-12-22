@@ -32,7 +32,7 @@ function menus(root,button,panel){
   cancel();clearTimeout(timer);panel.hidden=!v;button.setAttribute('aria-expanded',v)
   if(v&&panel.classList.contains('longMenu')&&!panel.classList.contains('nestedOrders')){
    panel.style.transform=''
-   const shift=Math.min(0,Math.max(600,document.documentElement.clientWidth)-224-panel.getBoundingClientRect().right)
+   const shift=Math.min(0,document.body.clientWidth-224-panel.getBoundingClientRect().right)
    if(shift<0)panel.style.transform='translateX('+shift+'px)'
   }
  }

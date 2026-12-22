@@ -34,7 +34,7 @@
 #settings #families button:hover:not([aria-pressed=true]){background:#f3f4f8}
 #settings #families button:has(img):hover{background:transparent}
 #settings #fontMenu #families button[aria-pressed=true]:before{background-image:url(type-control-1.svg)}
-html,body{min-width:600px}
+html,body{min-width:920px}
 #settings .pickRoot .pickPanel.formChoices button[aria-pressed=true]{background:rgba(51,51,51,.15)!important}
 #settings .longMenu .nestedOrders,#regionSettings .longMenu .nestedOrders{left:100%;right:auto;top:0}
 .longMenu>button:first-child:after{transform:none}

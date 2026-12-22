@@ -76,7 +76,7 @@
   if(panel.hidden)return
   panel.style.translate=''
   const box=panel.getBoundingClientRect()
-  const limit=Math.max(600,document.documentElement.clientWidth)-4
+  const limit=document.body.clientWidth-4
   const offset=Math.max(4-box.left,Math.min(0,limit-box.right))
   if(offset)panel.style.translate=offset+'px'
  }
