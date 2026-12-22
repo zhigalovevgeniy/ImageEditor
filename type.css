@@ -1,0 +1,42 @@
+#settings.standalone #borderTool,#settings.standalone #shade,#settings.standalone #numbering{display:none}
+.standalone #rectType{order:-4}
+.standalone #colors{order:-3}
+.standalone #plate{order:-2}
+.standalone #directAlign{order:-1}
+#settings.standalone #palette.textInk{top:38px;left:0}
+#settings.many>:not(#duplicate):not(#removeObject):not(.objectCommands){display:none}
+#settings.many .longMenu>button:first-child{display:none}
+#rectInput{overflow:hidden;outline:none;white-space:pre-wrap}
+#settings #fontMenu .fontRow button{background:transparent;border-radius:10px;color:#656c87}
+#settings #fontMenu .fontRow button:hover{background:#3333330d}
+#settings #fontMenu .fontRow button[aria-pressed=true]{background:#33333326}
+.fontTop span{cursor:pointer}
+#families{position:absolute;top:38px;left:0;border-radius:8px;box-shadow:0 0 20px #0002;background:white;width:350px;max-width:350px;max-height:none;overflow:visible;padding:12px 8px;display:grid;gap:8px;z-index:8}
+#settings #families button{font:20px/24px Arial;justify-content:flex-start;padding:0 24px;width:100%;height:36px;border-radius:8px;position:relative;color:black;background:white}
+#settings #families button:hover,#settings .pickRoot .longMenu button:hover,.longMenu button:hover,#settings #orders button:hover,#menu button:hover{background:#f3f4f8}
+#settings #fontMenu #families button[aria-pressed=true]{background:#eef0f4}
+#families button:hover:before,#families button[aria-pressed=true]:before{content:"";position:absolute;left:10px;width:12px;height:12px;background:url(type-control-3.svg) center no-repeat}
+#families button[aria-pressed=true]:before{background-image:url(type-control-1.svg)}
+#settings #families button:has(img){justify-content:center;height:29px}
+#settings #families button:has(img):before{display:none}
+#settings .alignChoices{padding:4px;gap:6px;top:32px;border-radius:10px;left:-20px}
+#settings #fontMenu .alignChoices button,#settings #directAlign .alignChoices button{height:28px;width:28px;font:24px cbuc-icons24;color:#656c87}
+#settings .pickPanel.formChoices button:hover,#settings .pickPanel.formChoices button[aria-pressed=false]:hover{background:#3333330d}
+#settings .pickRoot .pickPanel.formChoices button[aria-pressed=true]{background:#33333326}
+#settings .pickPanel.formChoices button[aria-pressed=false]:not(:hover){background:transparent}
+@media(max-width:800px){#families{left:-70px}}
+@media(max-width:604px){#families{left:0}.standalone #fontMenu{left:0}#settings.standalone #palette.textInk{left:-34px}}
+#settings .pickRoot .longMenu button:hover,#regionSettings .longMenu button:hover{background:#f3f4f8}
+#settings .formChoices{gap:2px;padding:4px;border-radius:16px}
+#settings .formChoices button{border-radius:12px}
+#settings #fontMenu .fontRow .alignChoices button[aria-pressed=true]{background:#33333326}
+#settings #fontMenu .fontRow .alignChoices button:hover{background:#f3f4f8}
+#settings #families button:hover:not([aria-pressed=true]){background:#f3f4f8}
+#settings #families button:has(img):hover{background:transparent}
+#settings #fontMenu #families button[aria-pressed=true]:before{background-image:url(type-control-1.svg)}
+html,body{min-width:600px}
+#settings .pickRoot .pickPanel.formChoices button[aria-pressed=true]{background:rgba(51,51,51,.15)!important}
+#settings .longMenu .nestedOrders,#regionSettings .longMenu .nestedOrders{left:100%;right:auto;top:0}
+.longMenu>button:first-child:after{transform:none}
+@media(max-height:820px){#families{gap:4px;padding-block:8px}#settings #families button{height:32px}}
+@media(max-height:695px){#families{grid-template-columns:1fr 1fr;width:350px;gap:2px}#settings #families button{font-size:16px;padding:0 2px 0 22px}}

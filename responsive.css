@@ -1,0 +1,53 @@
+header{height:44px!important;flex-flow:row nowrap!important;align-items:center!important;gap:0!important}
+body main{height:calc(100dvh - 44px)!important}
+header nav{flex:none;position:relative}
+header #tools{overflow:visible}
+header #view{flex-basis:auto!important}
+header #view.compact{width:197px}
+header nav>.folded{position:absolute!important;top:calc(40px + var(--fold-y));right:8px;z-index:10;width:185px}
+header nav:not(.expanded)>.folded{visibility:hidden;pointer-events:none}
+header nav.expanded:before{content:"";position:absolute;right:0;top:40px;width:201px;height:var(--fold-height);background:white;box-shadow:0 3px 16px #0003;border-radius:15px;z-index:9}
+header nav.expanded{z-index:12}
+header nav>.folded:hover,header nav>.folded:focus-within{z-index:11}
+header nav>.folded:has(#palette:not([hidden])){z-index:13}
+#view .foldButton{order:0}
+#view #save,#view #exit{order:1}
+header nav>.folded.divider{visibility:hidden;width:1px;top:0}
+header nav>button.folded,header nav>.folded>button:first-child{
+ width:185px;height:32px;justify-content:flex-start;padding:0 12px;gap:8px;border-radius:16px
+}
+header nav>button.folded::after,header nav>.folded>button:first-child::after{
+ content:attr(data-caption);font:16px Inter,Arial;white-space:nowrap;color:inherit
+}
+header #settings>button.folded:hover,header #settings>.folded>button:first-child:hover,
+header nav>button.folded:hover,header nav>.folded>button:first-child:hover{background:#f3f4f8}
+header nav>.folded:has(>div:not([hidden])){z-index:12}
+header nav>.folded:has(>.longMenu)>button{display:none}
+header nav.expanded>.folded>.longMenu{
+ display:grid!important;position:relative;inset:auto;width:185px;padding:0;
+ box-shadow:none;transform:none!important;background:transparent
+}
+header nav>.folded>.longMenu>.repeated{display:none}
+header nav>.folded>.longMenu>.nestedOrders{left:calc(100% + 8px)!important}
+header #view.compact{--history-width:148px}
+header #view.compact.expanded:before{width:var(--history-width)}
+header #view.compact>button.folded{width:calc(var(--history-width) - 16px)}
+header #view .folded{padding-left:16px;gap:12px}
+header #settings .alignChoices button[aria-pressed=true]{background:#33333326!important}
+header #settings .alignChoices button:hover:not([aria-pressed=true]){background:#3333330d!important}
+header #settings .alignChoices button:not(:hover):not([aria-pressed=true]){background:transparent!important}
+canvas.pngSource{background:linear-gradient(#0003,#0003),url(transparency.png) center/219px 146px repeat}
+header #tools,header #tools>*,header #tools button{flex-shrink:0}
+header #tools{min-width:342px}
+header nav>.folded#threshold{height:32px}
+header nav>.folded#colors .fill{margin:0 3px}
+header nav>.folded#shade .shadow{margin:0 5px}
+header nav>.folded#threshold{padding-left:12px!important}
+header nav>.folded>button:first-child::after,header nav>button.folded::after{letter-spacing:-.2px}
+header nav>.folded>.pickPanel:not(.longMenu){left:0;right:auto}
+header nav>.foldButton{order:100}
+header #settings.many>.foldButton:not([hidden]),header #settings.bucketMode>.foldButton:not([hidden]){display:flex}
+#settings .folded #palette{left:auto;right:-24px}
+#settings .folded #fontMenu{left:auto;right:-60px}
+#settings .folded #outline{left:auto;right:-70px}
+#view.compact #menu{left:-95px}

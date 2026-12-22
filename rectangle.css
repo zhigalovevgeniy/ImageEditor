@@ -1,0 +1,47 @@
+#outline #radiusRow{justify-content:space-between;height:auto;min-height:28px;align-items:flex-start}
+#radiusRow label{display:flex;align-items:center;gap:6px;height:26px;border-bottom:1px solid #d2d6da}
+#radiusRow label:focus-within{border-color:#454d66}
+#outline #radiusRow img{width:auto;height:auto}
+#radiusRow input,#fontSize{font:14px Inter,Arial;color:black;border:0;background:transparent;width:38px;padding:0}
+#radiusGrid{display:grid;grid-template-columns:1fr 1fr;width:104px;height:64px;border-radius:8px;padding:2px 10px;gap:4px;background:#f5f5f5;position:relative}
+#radiusGrid input{min-width:0;width:100%;text-align:left;border-bottom:1px solid transparent}
+#radiusGrid input:focus{border-color:#454d66}
+#radiusGrid input:nth-child(2),#radiusGrid input:nth-child(3){text-align:right}
+#radiusGrid input:nth-child(3){grid-area:2/2}
+#settings #outline #radiusRow #corners{font:20px cbuc-icons24;color:#8991a9;border-radius:5px}
+#settings #outline #radiusRow #corners[aria-pressed=true]{color:#927cff;background:#f0edff}
+#rectType{position:relative}
+#fontMenu{position:absolute;top:38px;left:-4px;z-index:4;border:4px solid #f3f5f7;border-radius:12px;background:white;box-shadow:0 0 16px #0002;padding:8px 12px;width:310px;font:14px Inter,Arial;color:black}
+.fontTop,.fontRow{display:flex;align-items:center;justify-content:space-between;height:28px}
+.fontTop span,#fontSize{width:207px;border-bottom:1px solid #d2d6da;line-height:24px}
+.fontTop span:after{content:"\e9aa";float:right;color:#ccc;font:16px/24px cbuc-icons}
+#fontSize{width:55px}
+#fontSize:focus{border-color:#454d66}
+.fontRow{margin-top:8px}
+#settings .fontRow button{width:28px;height:28px;border-radius:10px;color:#656c87}
+#settings #fontMenu .fontRow button[aria-pressed=true]{background:#33333326}
+.fontRow i{width:1px;height:16px;background:#eaeaea}
+.fontRow button:disabled{opacity:.55}
+#settings .fontRow #fontInk{width:24px;height:24px;border-radius:50%;border:1px solid #d2d6da}
+#palette.textInk{top:128px;left:62px}
+#rectInput{position:absolute;top:0;left:0;transform-origin:0 0;background:transparent;border:none;outline:none;overflow:auto;text-align:center;resize:none;padding:0;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+#settings .longMenu button{font:16px Inter,Arial;justify-content:flex-start}
+@media(max-width:940px){header:has(#settings:not([hidden])){height:84px;flex-wrap:wrap}body:has(#settings:not([hidden])) main{height:calc(100dvh - 84px)}}
+@media(max-width:760px){#fontMenu{left:-150px}#palette.textInk{left:-230px}}
+@media(max-width:604px){#fontMenu{left:-66px}#palette.textInk{left:-4px}header:has(#settings:not([hidden])){height:124px}body:has(#settings:not([hidden])) main{height:calc(100dvh - 124px)}}
+#radiusGrid i{position:absolute;width:16px;height:16px;pointer-events:none}
+#radiusGrid i:nth-of-type(1){left:2px;top:2px;background:url(cornerTop.svg)}
+#radiusGrid i:nth-of-type(2){right:2px;top:2px;background:url(cornerBottom.svg);transform:scaleX(-1)}
+#radiusGrid i:nth-of-type(3){right:2px;bottom:2px;background:url(cornerBottom.svg);transform:rotate(180deg)}
+#radiusGrid i:nth-of-type(4){left:2px;bottom:2px;background:url(cornerTop.svg);transform:scaleY(-1)}
+
+#settings .formChoices button[aria-pressed=true]{background:#33333326}
+@media(max-width:975px){
+ header:has(#settings:not([hidden])>.pickRoot:first-child:not([hidden])){height:84px;flex-wrap:wrap}
+ body:has(#settings:not([hidden])>.pickRoot:first-child:not([hidden])) main{height:calc(100dvh - 84px)}
+}
+@media(max-width:604px){
+ header:has(#settings:not([hidden])>.pickRoot:first-child:not([hidden])){height:124px}
+ body:has(#settings:not([hidden])>.pickRoot:first-child:not([hidden])) main{height:calc(100dvh - 124px)}
+ #tools #rectangle+.pickPanel{left:-2px;right:auto}
+}

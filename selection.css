@@ -1,0 +1,22 @@
+.pickRoot{position:relative}
+.pickPanel,.nestedOrders{position:absolute;z-index:20;display:flex;gap:2px;top:38px;left:-2px;padding:4px;border-radius:16px;background:#fff;box-shadow:0 0 23px #0002,0 0 8px #0002}
+.pickPanel:before{content:"";position:absolute;bottom:100%;left:0;right:0;height:8px}
+.pickPanel button:hover{background:#3333330d}
+.pickPanel button[aria-pressed=true]{background:#33333326}
+#removeObject,.trash,.longMenu>button:nth-child(6){color:#c2140a}
+#regionSettings{margin-left:4px}
+.longMenu{display:grid;gap:6px;width:201px;padding:12px 8px;left:auto;right:0}
+.longMenu button{width:100%;font:16px Inter,Arial;justify-content:flex-start;gap:8px;padding:0 12px;border-radius:16px}
+.longMenu i{font:24px cbuc-icons24}
+.longMenu button:hover{background:#f3f4f8}
+.longMenu>button:first-child:after{content:"\e9ab";font:16px cbuc-icons;color:#656c87;margin-left:auto}
+.nestedOrders{width:224px;top:0;left:calc(100% - 10px);right:auto}
+.nestedOrders>button:first-child:after{display:none}
+#settings #removeObject{cursor:pointer}
+@media(max-width:840px){header:has(#regionSettings:not([hidden])){height:84px;flex-wrap:wrap}body:has(#regionSettings:not([hidden])) main{height:calc(100dvh - 84px)}.nestedOrders{left:auto;right:100%}}
+@media(max-width:610px){#tools{z-index:4}#tools .pickPanel{left:auto;right:0}header:has(#regionSettings:not([hidden])){height:124px}body:has(#regionSettings:not([hidden])) main{height:calc(100dvh - 124px)}.nestedOrders{right:auto;left:0;top:48px}}
+#stripBar{margin-left:4px}
+#stripBar span{font:14px Inter,Arial;color:#333;padding:0 9px;white-space:nowrap}
+#stripBar button:first-of-type:enabled{color:#108e26}
+@media(max-width:825px){header:has(#stripBar:not([hidden])){height:84px;flex-wrap:wrap}body:has(#stripBar:not([hidden])) main{height:calc(100dvh - 84px)}}
+@media(max-width:475px){header:has(#stripBar:not([hidden])){height:124px}body:has(#stripBar:not([hidden])) main{height:calc(100dvh - 124px)}}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>ImageEditor</title><link rel="stylesheet" href="ui.css">
+<style>
+#threshold{display:none}
+#settings.bucketMode>:not(#colors):not(#threshold){display:none}
+#settings.bucketMode #threshold{display:flex;align-items:center;padding:0 9px 0 4px;font-size:14px;color:#333}
+#tolerance{width:32px;text-align:right;margin:0 2px 0 6px;border:none;border-bottom:1px solid #aaaabd;background:none;font:inherit}
+#tolerance:focus{border-color:#454d66}
+.hexModel{display:inline-flex;align-items:center;gap:5px;border-bottom:1px solid #d2d6da;height:22px}
+.hexModel i{font:16px/1 cbuc-icons;color:#ccc}
+.hexModel:hover i{color:#8f99a3}
+#tools #strip+.pickPanel{left:auto;right:-2px}
+</style>
+<header>
+<nav id="tools"></nav>
+<nav id="settings" hidden aria-label="Настройки объекта">
+<div id="colors"><button id="paint" aria-label="Цвет заливки"><span class="fill"></span></button>
+<div id="palette" hidden>
+<div class="values"><span class="chip"></span><button id="eye" aria-label="Пипетка"><img src="eyedropper.svg" width="16"></button><label><span class="hexModel">HEX <i aria-hidden="true">&#xe9aa;</i></span> <input maxlength="7" id="hex"></label><label><input id="opacity" inputmode="numeric" maxlength="3">%</label></div>
+<div id="choices"><div class="chips"></div><button id="custom">Другой цвет</button></div>
+<div id="customPanel" hidden><button id="back"><span>‹</span>Другой цвет</button>
+<div class="sliders"><div id="sv"><i></i></div><div id="hue"><i></i></div><div id="alpha"><i></i></div></div>
+<p>Ранее использовались</p><div id="recent" class="chips"></div></div>
+</div></div>
+<label id="threshold">Допуск <input id="tolerance" value="10" maxlength="4" inputmode="decimal">%</label><div id="borderTool"><button id="weight" title="Толщина обводки">&#xe94f;</button><div id="outline" hidden>
+<div>Толщина</div><div class="widths"><button aria-label="1 px"><img src="strokeimg.svg"></button><button aria-label="2 px"><img src="strokeimg1.svg"></button><button aria-label="4 px"><img src="strokeimg2.svg"></button><input id="pixels" aria-label="Толщина в пикселях" inputmode="decimal"></div>
+<div>Тип линии</div><div class="styles"><button aria-label="Сплошная"><img src="strokeimg3.svg"></button><button aria-label="Пунктир"><img src="strokeimg4.svg"></button></div>
+<div id="endLabel">Вид</div><div id="ends">
+<button id="startTip" aria-label="Начало">&#xe66c;</button>
+<button id="swapTips" title="Поменять концы местами">&#xebd1;</button>
+<button id="endTip" aria-label="Конец">&#xe9ab;</button>
+<div id="tipMenu" hidden></div></div>
+<div>Цвет</div><div><button id="ink" aria-label="Цвет обводки"></button></div></div></div>
+<button id="shade" title="Тень"><span class="shadow"></span></button>
+<button id="numbering" title="Нумерация">&#xec2e;</button>
+<i class="divider"></i>
+<div id="layers"><button id="order" aria-label="Перемещение по слоям">&#xea7d;</button><div id="orders" hidden><button><i>&#xea7d;</i>На передний план</button><button><i>&#xec2b;</i>Вперед</button><button><i>&#xec2c;</i>Назад</button><button><i>&#xea7c;</i>На задний план</button></div></div>
+<button id="duplicate" title="Дублирование">&#xe669;</button>
+<div id="mirror">
+<button id="flip" aria-label="Отразить по горизонтали">&#xec27;</button>
+<div id="axes" hidden>
+<button aria-label="Отразить по горизонтали" aria-pressed="true">&#xec27;</button>
+<button aria-label="Отразить по вертикали" aria-pressed="false">&#xec28;</button>
+</div></div>
+<button id="removeObject" title="Удалить · Delete">&#xeb72;</button></nav>
+<nav id="regionSettings" hidden></nav>
+<nav id="textActions" hidden><button id="copyText" title="Копировать весь текст" aria-label="Копировать весь текст">&#xe669;</button></nav><nav id="view">
+<button title="Повернуть на 90°" id="rotate">&#xec29;</button>
+<div id="scale"><button id="zoom" aria-expanded="false">100%</button>
+<div id="menu" hidden>
+<section><button title="Уменьшить">&#xe6ea;</button><button title="Увеличить">&#xe6e9;</button><button title="Вписать в окно">&#xe95f;<small>Вписать в окно</small></button></section>
+<footer><button>25%</button><button>50%</button><button>100%</button><button>200%</button></footer>
+</div></div>
+<button id="undo" title="Отменить" disabled>&#xe6cf;</button>
+<button id="redo" title="Повторить" disabled>&#xe6ca;</button>
+<button id="save" aria-label="Сохранить">&#xe75e;</button>
+<button id="exit" title="Закрыть"><img src="close.svg" alt="Закрыть"></button>
+</nav></header>
+<main title="Перетащите сюда изображение или дважды щёлкните по фону, чтобы открыть файл"><div id="surface"><canvas title=""></canvas><div id="words" title="" hidden></div></div></main>
+<input hidden type="file" accept="image/*">
+
+<script src="original.js"></script><script src="shape.js"></script><script src="editor.js"></script><script src="lines.js"></script><script src="pencil.js"></script><script src="bucket.js"></script><link rel="stylesheet" href="selection.css"><script src="selection.js"></script><script src="settings.js"></script><script src="shortcuts.js"></script><div role="status" id="ocrStatus" hidden></div><link rel="stylesheet" href="ocr/style.css"><script src="ocr/read.js"></script><script src="selection-ui.js"></script><link rel="stylesheet" href="rectangle.css"><script src="rectangle.js"></script><script src="forms.js"></script><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="type.css"><script src="groups.js"></script><script src="type.js"></script><script src="strip.js"></script><script src="clipboard.js"></script><script src="export.js"></script><link rel="stylesheet" href="responsive.css"><script src="responsive.js"></script></html>
+
+

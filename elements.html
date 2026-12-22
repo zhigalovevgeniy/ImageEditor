@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><title>ImageEditor · Элементы интерфейса</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+body{background:#f6f6fa;max-width:1240px;margin:auto;padding:36px;line-height:1.5}
+h1{font-size:28px;margin:0}p{font-size:14px;color:#575766}
+table{border-collapse:collapse;width:100%;text-align:left;background:white;font-size:14px}
+td,th{padding:14px 18px;border-bottom:1px solid #e5e5ee}
+th{background:#29283a;color:white;position:sticky;top:0;z-index:3}
+td:first-child{font-weight:600;width:21%}
+td:nth-child(2){width:380px}
+td:last-child{white-space:pre-line}
+nav{width:max-content;font-size:16px}
+.preview{background:#202020;padding:6px;border-radius:8px;display:flex;justify-content:space-between;align-items:center}
+.preview img{width:128px;margin:10px auto}
+#menu{position:static;margin:12px;box-shadow:0 3px 18px #0002}
+#menu:before{display:none}
+#source{display:none}
+td button{cursor:default}td>section>button:only-child{border:0;flex:none;width:max-content;padding:0 6px}td>section>button:only-child:not([title]){font:16px Inter,Arial;width:52px}small{white-space:nowrap}
+a{color:#5745b8}
+.dot{display:inline-block;width:4px;height:4px;box-sizing:content-box;border:1px solid #7b62f8;border-radius:50%;background:white}span .dot{position:absolute;transform:translate(-50%,-50%)}#settings{position:static;transform:none}</style>
+<h1>ImageEditor · Элементы интерфейса</h1>
+<p><a href="index.html">Открыть редактор</a>　·　<a href="https://www.figma.com/design/p4yC2g8CrX1vYaMDDWrsH9/?node-id=23325-92828">Window в Figma</a>　·　Размеры указаны в пикселях. Образцы используют установленные шрифты Inter, cbuc-icons24 и cbuc-icons.</p>
+<p>Для инструментов слева направо показаны обычное состояние, наведение и выбор. Действия с пометкой «Прототип» требуют уточнения.</p>
+<table><thead><tr><th>Название элемента</th><th>Изображение</th><th>Свойства</th></tr></thead><tbody></tbody></table>
+<div id="source"></div>
+<script>
+const src=document.querySelector('#source')
+function row(name,html,props){
+ const tr=document.querySelector('tbody').insertRow()
+ tr.insertCell().textContent=name
+ tr.insertCell().innerHTML=html
+ tr.insertCell().textContent=props
+}
+function samples(b){
+ return '<nav>'+['','hover','active'].map(cls=>'<button class="'+cls+'">'+b.innerHTML+'</button>').join('')+'</nav>'
+}
+function build(){
+ const tools=src.querySelector('#tools'),view=src.querySelector('#view'),menu=src.querySelector('#menu')
+ const menuHTML=menu.outerHTML.replace('hidden','')
+ menu.remove()
+ row('Window / WorkArea','<div class="preview"><img src="original.png"></div>','1600 × 900 · фон #202020. Рабочая область 1600 × 856. Изображение 810 × 648 по центру со смещением на 36 вниз от центра окна.')
+ row('Top_toolbar','<div class="preview"><div style="zoom:.54">'+tools.outerHTML+'</div><div style="zoom:.54">'+view.outerHTML+'</div></div>','Высота 44. Отступы 4. Группы прижаты к левому и правому краям. Образец уменьшен.')
+ row('Tools',tools.outerHTML,'342 × 36 · фон #EEEBFF · радиус 14. Внутренний отступ 2, интервал 2.')
+ row('Кнопка инструмента',samples(tools.firstChild),'32 × 32 · радиус 12. Значок cbuc-icons24, 24, #333333. Фон Def #EEEBFF, Hover #E1DBFF, Active #D4CCFF.')
+ row('Стрелка',samples(tools.firstChild),'Def / Hover / Active. Иконка соответствует выбранному типу. Можно рисовать подряд. Выбор последней добавленной стрелки сохраняет режим, другой — выключает. Повторный клик по кнопке выключает режим.')
+ row('Arrowmenu','<div style="display:flex;gap:2px;padding:4px;border-radius:16px;width:74px;box-shadow:0 0 18px #0002"><button style="background:#33333326">&#xec1d;</button><button>&#xe634;</button></div>','Наведение 500 мс · 74 × 40 · белый фон · радиус 16. Выбор #33333326. Стандартная / Настраиваемая.')
+ row('Стандартная · Def / Active','<img src="default.svg" width="97" height="122"><span style="display:inline-block;width:97px;height:122px;position:relative"><img src="default.svg" width="97" height="122"><i class="dot" style="left:19px;top:111px"></i><i class="dot" style="left:78px;top:11px"></i></span>','Общий контур заливки и обводки. При удлинении форма наконечника сохраняется. Клик по стрелке выделяет её, клик мимо снимает выделение.')
+ row('Настраиваемая',samples({innerHTML:'&#xe634;'}),'U+E634 · Обе кнопки цвета меняют контур. Состояния выделения как у стандартной.')
+ row('Слои','<div id="orders" style="position:static"><button><i>&#xea7d;</i>На передний план</button><button class="hov"><i>&#xec2b;</i>Вперед</button><button><i>&#xec2c;</i>Назад</button><button><i>&#xea7c;</i>На задний план</button></div>','216 × 170 · Def #FFFFFF · Hover #F3F4F8. Перестановка не меняет номера.')
+ row('Вид · концы стрелки','<nav><button>&#xe66c;</button><button style="font-size:20px">&#xebd1;</button><button>&#xe9ab;</button></nav>','Только для настраиваемой стрелки. Средняя кнопка меняет местами типы начала и конца.')
+ row('Меню наконечников','<nav style="flex-direction:column;background:white;box-shadow:0 0 12px #0002;padding:4px"><button style="font:16px cbuc-icons;width:24px;height:24px;">&#xe66c;</button><button style="font:16px cbuc-icons;width:24px;height:24px;">&#xe9ab;</button><button style="font:16px cbuc-icons;width:24px;height:24px;background:#33333326">&#xe673;</button><button style="font:16px cbuc-icons;width:24px;height:24px;">&#xe615;</button><button style="font:16px cbuc-icons;width:24px;height:24px;">&#xe624;</button></nav>','32 × 136 · выбранный тип выделен. Без наконечника, открытая стрелка, треугольник, кольцо или точка.')
+ row('Поля ввода · Def / Focus','<span style="border-bottom:1px solid #d2d6da">#C2140A</span>　<span style="border-bottom:1px solid #454d66">#C2140A</span>','Толщина, HEX и прозрачность. При фокусе темнеет только нижняя линия толщиной 1 px.')
+ row('Обводка','<div id="outline" style="position:static">
+<div>Толщина</div><div class="widths"><button aria-label="1 px"><img src="strokeimg.svg"></button><button class="chosen" aria-label="2 px"><img src="strokeimg1.svg"></button><button aria-label="4 px"><img src="strokeimg2.svg"></button><input value="2" id="pixels" aria-label="Толщина в пикселях" inputmode="decimal"></div>
+<div>Тип линии</div><div class="styles"><button class="chosen" aria-label="Сплошная"><img src="strokeimg3.svg"></button><button aria-label="Пунктир"><img src="strokeimg4.svg"></button></div>
+<div>Цвет</div><div><button id="ink" aria-label="Цвет обводки"></button></div></div>','По умолчанию 2 px в цвет заливки до выбора отдельного цвета. 1, 2, 4 px или ручной ввод. Штрих и промежуток равны двум толщинам. Цвет и прозрачность независимы от заливки.')
+ row('Палитра · Hover','<img src="eyedropper.svg" width="16" style="background:#3331;padding:6px;border-radius:50%;box-sizing:content-box">　<u style="color:#0055a8">Другой цвет</u>','Пипетка и возврат — круглый фон. Ссылка подчёркивается.')
+ row('Палитра','<div class="chips"><span style="background:#000000"></span><span style="background:#CC3D00"></span><span style="background:#313E78"></span><span style="background:#D4090D"></span><span style="background:#FF7C09"></span><span style="background:#E4CA46"></span><span style="background:#019919"></span><span style="background:#29B6CE"></span><span style="background:#107DF2"></span><span style="background:#723EFF"></span><span style="background:#FE3175"></span><span style="background:#EEEBFF"></span></div>','Выбор образца закрывает меню. Другой цвет открывает выбор оттенка, насыщенности, яркости и прозрачности.')
+ row('Отражение · меню','<nav style="padding:4px;background:white;box-shadow:0 0 12px #0002"><button style="background:#33333326">&#xec27;</button><button>&#xec28;</button></nav>','74 × 40 · задержка 500 мс. Выбор отражает стрелку по горизонтали или вертикали и обновляет иконку.')
+ row('Перенос стрелки','<img src="default.svg" width="97" height="122">','Объекты можно перемещать за границы изображения. Видна только часть внутри изображения. Клик по пустому месту после добавления выключает режим.')
+ row('Dots','<i class="dot"></i>　　　 <i class="dot" style="width:8px;height:8px"></i>','Active 4 px · Hover 8 px · белая заливка · контур #7B62F8. Перетаскивание меняет длину и направление.')
+ const settings=src.querySelector('#settings')
+ settings.hidden=false
+ const preset=settings.cloneNode(true)
+ preset.querySelectorAll('.divider,button:nth-of-type(n+5)').forEach(el=>el.remove())
+ row('Настройки инструмента',preset.outerHTML,'При включении режима доступны цвет, обводка, тень и нумерация. Параметры задаются отдельно для каждого инструмента.')
+ row('Настройки объекта',settings.outerHTML,'При выделении фигуры дополнительно доступны слои, дублирование и отражение.')
+ Array.from(settings.querySelectorAll("button")).forEach(b=>row(b.title,'<nav id="settings">'+b.outerHTML+'</nav>',({'Цвет заливки':'Текущий цвет стрелки. Клик открывает палитру.','Толщина обводки':'Клик открывает настройки обводки.','Дублирование':'Копия со смещением становится активной.','Перемещение по слоям':'Наведение 500 мс. Четыре команды.','Нумерация':'Сквозной номер у начала стрелки. Повторный клик убирает номер.'})[b.title]??(b.title==='Отражение'?'Повторный клик применяет выбранный режим.':b.title==='Тень'?'Единая тень под всей стрелкой. Повторный клик отключает тень.':'32 × 32. Поведение ожидает описания.')))
+ row('Линия · меню','<nav style="padding:4px;background:white;box-shadow:0 0 12px #0002"><button style="background:#33333326">&#xe999;</button><button>&#xec1e;</button><button><img src="bezier.svg" class="curveIcon"></button></nav>','108 × 40 · наведение 500 мс. Прямая, ломаная и кривая Безье. Настройки как у настраиваемой стрелки. По умолчанию без наконечников.')
+ row('Ломаная',samples({innerHTML:'&#xec1e;'}),'Каждый клик добавляет вершину. Завершение — двойной клик, правая кнопка или Esc. Перетаскивайте узлы изгибов. Двойной клик по сегменту добавляет узел.')
+ row('Кривая Безье',samples({innerHTML:'<img src="bezier.svg" class="curveIcon">'}),'Клик добавляет узел. Завершение — двойной клик, правая кнопка или Esc. Квадраты — узлы, круги — ручки. Двойной клик добавляет узел. Alt позволяет двигать ручку независимо.')
+ row('Режимы рисования','A · Shift+A · L · Shift+L · B · P · G','Стандартная стрелка, настраиваемая стрелка, прямая, ломаная, кривая Безье, карандаш и заливка. Ctrl+L — последний выбранный тип линии, если сочетание доступно в браузере.')
+ row('Буфер редактора','Ctrl+C · Ctrl+X · Ctrl+V','Вставка из буфера обмена создаёт слой изображения или текстовый объект. В полях ввода работает обычная вставка текста.')
+ row('Выделенный объект','<kbd>Delete</kbd>　<kbd>Ctrl+D</kbd>','Удалить или дублировать выделенную фигуру.')
+ row('Карандаш',samples({innerHTML:'&#xeac7;'}),'Свободный штрих · толщина, тип и цвет линии. Отпустите кнопку мыши, чтобы выделить рисунок.')
+ row('Размер и поворот','<div style="position:relative;width:110px;height:48px;border:1px solid #7b62f8bf;margin:12px"><span style="position:absolute;bottom:-17px;right:-14px;color:#7b62f8;font:12px cbuc-icons">&#xe629;</span>'+['0;left:0','0;left:100%','100%;left:0','100%;left:100%'].map(p=>'<i class="dot" style="position:absolute;top:'+p+';transform:translate(-50%,-50%)"></i>').join('')+'</div>','Углы меняют размер. Значок справа внизу поворачивает рисунок вокруг центра.')
+ row('Вырезать горизонтальную полосу',samples({innerHTML:'&#xeb13;'}),'H · Меню направлений через 500 мс. Фиолетовое выделение на всю ширину. После отпускания кнопки мыши верх и низ соединяются.')
+ row('Вырезать вертикальную полосу',samples({innerHTML:'&#xeb10;'}),'V · Полоса на всю высоту, цвет #7B62F8, прозрачность 75%. При отпускании кнопки мыши полоса вырезается, части изображения соединяются. Esc отменяет выделение.')
+ row('Фигуры','<nav><button>&#xe94e;</button><button>&#xec21;</button><button>&#xec22;</button></nav>','Наведение 500 мс. S — прямоугольник, O — овал, F — другая фигура. Alt — рисование от центра, Shift — сохранение пропорций, Ctrl — фиксация центра при изменении размера. Скругление доступно только у прямоугольника.')
+ row('Выбор фигуры','<nav><button>&#xec23;</button><button>&#xec24;</button><span>☆ ⚐</span></nav>','Разорванный круг, фигурная скобка, звезда или флаг. Только контур. Настройки линии как у карандаша.')
+ row('Номер в круге',samples({innerHTML:'&#xec2d;'}),'N · Без обводки. Размер шрифта по умолчанию 14 px. Щелчок или протягивание для выбора диаметра. Общая нумерация с объектами. Настройки овала и оформления цифр.')
+ row('Прозрачная заливка','<span style="display:inline-block;width:18px;height:18px;border-radius:50%;border:1px solid #d2d6da;background:linear-gradient(135deg,white 48%,#d2d6da 50%,white 52%)"></span>','Значок совпадает с образцом в палитре.')
+ row('Прямоугольник',samples({innerHTML:'&#xe94e;'}),'S · Заливка белая, обводка чёрная 2 px. В режиме рисования доступны также текст, тень и нумерация. Shift при рисовании задаёт равные стороны. После создания появляются рамка, точки изменения размера и поворот.')
+ row('Скругления','<nav><button>&#xe95f;</button><img src="cornerSolid.svg"><img src="cornerHollow.svg"></nav>','Наведение 500 мс. Фиолетовые точки меняют все радиусы, белые с фиолетовой обводкой — один. Alt и кнопка в меню переключают режим. Поля и точки синхронизированы.')
+ row('Текст',samples({innerHTML:'&#xeac9;'}),'T · Щелчок создаёт растущую рамку, протягивание задаёт ширину. Выравнивание слева и сверху. По умолчанию текст чёрный. В панели — горизонтальное выравнивание.')
+ row('Настройки текста','<nav><button>&#xe764;</button><button>&#xebb8;</button><button>&#xe6c0;</button><button>&#xe6f1;</button></nav>','Полный список шрифтов без прокрутки. Размер вводится вручную. Четыре варианта горизонтального и три вертикального выравнивания. Переполнение по высоте без прокрутки.')
+ row('Групповое выделение','Ctrl или Shift + щелчок · Ctrl+A','Выбор нескольких или всех объектов. Отображаются только рамки без угловых точек. Перемещение, копирование, вырезание, дублирование, удаление.')
+ row('Поля и меню','↑ ↓','Минимальная ширина редактора — 600 px. При уходе указателя меню закрываются через 300 мс. Подменю слоёв открывается справа. В узком окне настройки и команды отмены и повтора сворачиваются в «…». При наведении на цвет обводка 1 px. Шаг изменения числа — 1. Фон пункта меню при наведении — #F3F4F8.')
+ row('Узлы линии','Двойной щелчок','На узле ломаной или кривой Безье удаляет его и соединяет соседние узлы. На сегменте добавляет узел.')
+ row('Текст в фигуре','<nav><button>&#xe6c3;</button><button>&#xe6c6;</button><button>&#xe6ce;</button><button>&#xe6cb;</button></nav>','Двойной щелчок открывает ввод. По центру, размер 24 px. Изменяются шрифт, выравнивание, размер, цвет, жирность, курсив, подчёркивание, зачёркивание.')
+ row('Действия с объектом','<nav><button style="color:#c2140a">&#xeb72;</button><button>&#xeab4;</button></nav>','После отражения — удаление и меню «Ещё». Перемещение по слоям, вырезание, копирование, вставка, дублирование и удаление.')
+ row('Выделить',samples({innerHTML:'&#xeb0c;'}),'M · Наведение 500 мс. Прямоугольник, овал или свободный контур. Пунктир 1 px, четыре угловые точки и поворот.')
+ row('Выделение','<nav><button>&#xebff;</button><button>&#xec25;</button><button>&#xec26;</button></nav>','Замена, добавление или вычитание области. Активный вариант отмечен фоном.')
+ row('Обработка','<nav><button>&#xea1d;</button><button>&#xea51;</button><button>&#xeac8;</button><button>&#xec27;</button></nav>','Alt при перемещении и изменении размера меняет только выделение. Обрезка с чёрным фоном, размытие 5%, затенение снаружи 40%, отражение внутри контура.')
+ row('Ещё',samples({innerHTML:'&#xeab4;'}),'Перемещение по слоям, вырезание, копирование, вставка, дублирование и удаление. Копия — отдельный объект с настройками контура, тени и номера.')
+ row('Удалить',samples({innerHTML:'&#xeb72;'}),'Delete · После отражения. Удаляет объект или заполняет выделенную область средним цветом соседних пикселей.')
+ row('Распознавание текста',samples({innerHTML:'&#xe803;'}),'R · двойной щелчок выделяет предложение. Кнопка с двумя листами копирует весь текст. Ctrl+A — выделить всё, Ctrl+C — копировать в системный буфер. Esc — выход.')
+ row('Заливка',samples({innerHTML:'&#xe664;'}),'Курсор — банка с краской. Клик окрашивает соседние пиксели по горизонтали и вертикали. Цвет выбирается в палитре.')
+ row('Допуск','Допуск　<u>10</u> %','От 0 до 100% полного диапазона каждого канала относительно пикселя клика. По умолчанию 10%.')
+ Array.from(tools.children).slice(2).filter(b=>!['Карандаш','Заливка области','Размытие','Распознавание текста','Обрезать','Нумерация','Текст','Прямоугольник','Выделить','Вырезать вертикальную полосу'].includes(b.title)).forEach(b=>row(b.title,'<nav>'+b.outerHTML+'<button class="hover">'+b.textContent+'</button></nav>','Def / Hover · #EEEBFF / #E1DBFF. Выбор отключён.'))
+ row('View',view.outerHTML,'231 × 36 · фон #EEEBFF · радиус 14. Панель команд вида 155 × 36.')
+ const [rotate,zoom,undo,redo,save,exit]=view.querySelectorAll('button')
+ row('Rotate',samples(rotate),'32 × 32. Наведение 500 мс. Поворот на 90° в обе стороны и отражение по двум осям для всего полотна.')
+ row('Zoom','<nav>'+zoom.outerHTML+'<button class="hover" style="font:16px Inter;width:51px">100%</button></nav>','51 × 32 · Inter 16 · радиус 12. Фон #EEEBFF, при наведении #E1DBFF. Показывает текущий масштаб.')
+ row('zoommenu',menuHTML,'221 × 85 · фон #FFFFFF · радиус 16. Разделитель #EAEAEA. Появляется через 500 мс наведения на Zoom.')
+ const cmds=document.querySelector('td #menu').querySelectorAll('button')
+ cmds.forEach((b,i)=>row(b.title||b.textContent,'<section style="width:max-content;border:0">'+b.outerHTML+'</section>',i<2?'32 × 32 · значок 24. Фон при наведении #3333330D. Шаг 25 процентных пунктов. Меню остаётся открытым.':i===2?'Значок 24 · Inter 14. Вписывает изображение целиком.':'51,75 × 32 · Inter 16. Устанавливает выбранный масштаб.'))
+ row('Undo / Redo','<nav>'+undo.outerHTML+redo.outerHTML+'</nav>','32 × 32 · cbuc-icons 16. Неактивный цвет #CCCCCC. Прототип — история до 100 состояний.')
+ row('Сохранить','<nav>'+save.outerHTML+save.outerHTML.replace('id="save"','id="save" style="background:#128c29"')+'</nav>','Круг 32 · белая галочка 24. Фон #12A12C, наведение #128C29. Сохранение в масштабе 100% с выбором места и формата PNG, JPEG или WebP.')
+ row('Закрыть','<nav>'+exit.outerHTML+exit.outerHTML.replace('id="exit"','id="exit" style="background:#3333331a"')+'</nav>','Круг 32 · SVG 12 × 12. Фон #3333330D, наведение #3333331A. Без действия.')
+}
+</script>
+<script src="samples.js"></script></html>
